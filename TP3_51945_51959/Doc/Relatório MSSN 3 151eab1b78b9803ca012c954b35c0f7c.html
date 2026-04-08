@@ -1,0 +1,751 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Relatório MSSN 3</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+    margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.highlight-default_background {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.highlight-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.block-color-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: rgba(35, 131, 226, .07); }
+.select-value-color-pink { background-color: rgba(245, 224, 233, 1); }
+.select-value-color-purple { background-color: rgba(232, 222, 238, 1); }
+.select-value-color-green { background-color: rgba(219, 237, 219, 1); }
+.select-value-color-gray { background-color: rgba(227, 226, 224, 1); }
+.select-value-color-transparentGray { background-color: rgba(227, 226, 224, 0); }
+.select-value-color-translucentGray { background-color: rgba(0, 0, 0, 0.06); }
+.select-value-color-orange { background-color: rgba(250, 222, 201, 1); }
+.select-value-color-brown { background-color: rgba(238, 224, 218, 1); }
+.select-value-color-red { background-color: rgba(255, 226, 221, 1); }
+.select-value-color-yellow { background-color: rgba(253, 236, 200, 1); }
+.select-value-color-blue { background-color: rgba(211, 229, 239, 1); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="151eab1b-78b9-803c-a012-c954b35c0f7c" class="page sans"><header><img class="page-cover-image" src="https://www.notion.so/images/page-cover/met_william_morris_1877_willow.jpg" style="object-position:center 90%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="https://www.notion.so/icons/conifer-tree_green.svg"/></div><h1 class="page-title">Relatório MSSN 3</h1><p class="page-description"></p></header><div class="page-body"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="15ceab1b-78b9-80d5-9ab9-de951797ce8b"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/user-circle-filled_gray.svg"/></div><div style="width:100%"><p id="3f2656f3-768c-495e-9e85-d8395ac8f62f" class="">Gianni Floriddia - A51945</p><p id="4df5de7a-d811-44ea-9d64-309894312b13" class="">Pedro Marques - 51959</p><p id="2bb25234-2bbf-46fd-a931-73c7e826539b" class="">14/12/24</p></div></figure><nav id="151eab1b-78b9-8069-9bdb-d7240755d617" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#151eab1b-78b9-805a-bc62-c4adb7896adf">A. Função Logística</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#151eab1b-78b9-802b-8ea6-f0e49df1220b">1. Valores de r que resultam em diferentes trajetórias</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8075-b021-ee7d5edbeebb">Análise do Diagrama de Bifurcação da Função Logística</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8024-9eff-df770fd11fb6">Respostas às Alíneas</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8047-bccf-c1addbbd909e">a) <strong>Ponto fixo igual a zero</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-80a3-9674-c7ce4bee33f9">b) <strong>Ponto fixo diferente de zero</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-801e-a0c3-d91237e7e405">c) <strong>Ciclo limite com período 2</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8018-b131-fa4552e60d75">d) <strong>Ciclo limite com período 4</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8083-9b47-c4db4b1bdc17">e) <strong>Ciclo limite com período 8</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8029-ba96-e82352c17121">f) <strong>Ciclo limite com período 3</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8066-8a7f-ea36167218df">g) <strong>Ciclo limite com período 5</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8076-912a-c34ab66781e2">h) <strong>Ciclo limite com período 6</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-80b9-816f-d1cdde33c975">i) <strong>Atrator aperiódico (caótico)</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#151eab1b-78b9-80e4-b1eb-d2af24679733">2. <strong>Sensibilidade às condições iniciais</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-8023-91fa-f155090ee4b1">Com x0 = 0.8, x0_2 = 0.1 e r=0.5</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-80eb-9192-fd842b63ce53">Com x0 = 0.8,  x0_2 = 0.1 e r=0.5</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#151eab1b-78b9-80ad-86b3-c1c77f996205">3. <strong>Efeito Borboleta</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#151eab1b-78b9-802c-ad16-cf93aa1069a6">O Efeito Borboleta</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#152eab1b-78b9-80fb-bfe1-fbb69a425f3e">B. Jogo do Caos</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#e8923198-3c78-47eb-91f3-1ca2c54ff3f0">Introdução</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#b8d338d3-3553-43c8-b591-1d5c544a2510">B.1 - Jogo Caos Simples</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#c0358c84-1653-4a1d-95f5-4ce7f578caaf">Implementação:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#090fd59e-eefc-4774-a42f-22f9a43b572e">Resultado:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#9023178f-8653-4fc5-84dd-ee34acb5f167">B.2 - Jogo Caos Interativo</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#f865152e-48d7-4290-b45d-9e2ce2af5167">Implementação:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#8bd43bfd-9b42-4bf9-965f-cc473eeb0f3b">Mouse pressed:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#d7598ec5-eb3c-488a-afb3-c5d81e9a0517">Resultado:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#a185656e-6a15-455a-96e6-67f2fac58eee">B.3 - Jogo Caos Vicsek</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#8edf3026-0cfb-40fb-b2fa-3f9e3e0585a3">Implementação:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#df6163d7-37c0-4c20-bc51-f32924ddae87">Resultado:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#30b977b0-a6c0-45fc-b470-5ce9f7982364">B.4 - Jogo Restrito - Floco</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#ce3c6787-ce9c-4acd-8aad-23d8cdd940e9">Implementação:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#e42f3a1c-a181-4373-8db9-efebbea9a16e">Regra em método:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#fec1e898-ac58-408d-953d-e1f91ecdafd4">Método de verificação de vizinhos:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#c50e85d8-f120-47ba-9087-753eda8af5dd">Resultado:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#11487013-ae78-4226-88e8-0baee0c9dae1">B.5 - Jogo Restrito - Estrela</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#0435d381-cf5b-4911-8f4e-59f57171411c">Implementação:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#afd221f5-3edd-4915-8d8f-d312a0c06a25">Resultado:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#c6e076d3-eb1c-4d13-b605-6cff31413b97">C. Gramáticas de Lindenmayer</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#152eab1b-78b9-802e-b57c-ce1c27d66107">Relatório do Trabalho: Gramáticas de Lindenmayer (L-Systems)</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-80b7-83e5-f8781481ec5b">Introdução</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-80d9-beda-ced59a3110f1">Metodologia</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-8014-9107-dc1762598766">Estrutura do Projeto</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-8070-be90-c76c4e00fe5e">Implementação de L-Systems</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-80ed-b091-e5ff8d08007d">Interpretação pela Turtle</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-8027-830e-db8b3ca81b88">Configuração da Aplicação</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-80c5-8e92-fb518507a524">A Classe <code>ForestApp</code></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-803c-bdc9-f00366380db0">Métodos Adicionados na Classe <code>ForestApp</code></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-80a1-bfdf-eb063308ce36">Método <code>whenDrawn</code></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-80a9-b117-c8cee25ac7d7">Método <code>whenPressed</code></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-809a-b066-cbd5df52814d">Resultados</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#152eab1b-78b9-8080-b4ed-f5454287f9b4">Conclusão</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#4f7c368d-5435-4f06-b520-8928b6426159">D. Conjuntos de Julia e Mandelbrot</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#c595ffdf-a38d-4e5e-b775-c87a9709c454">Introdução:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#35a87012-25a5-47ef-bf6b-7289b42ef195">Escolha das cores:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#102f392e-840d-4a90-a7a7-f9388fd6b227">Resultados:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#158eab1b-78b9-80e4-a8b3-ed88e551ff22">E. Ferramentas para criar fractais</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#158eab1b-78b9-80d9-99a8-edd3252a29a1">Exemplos:</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#159eab1b-78b9-80f2-bebd-c8abb1e4e962">Conclusão</a></div></nav><h1 id="151eab1b-78b9-805a-bc62-c4adb7896adf" class="">A. Função Logística</h1><h2 id="151eab1b-78b9-802b-8ea6-f0e49df1220b" class="">1. Valores de r que resultam em diferentes trajetórias</h2><h3 id="151eab1b-78b9-8075-b021-ee7d5edbeebb" class="">Análise do Diagrama de Bifurcação da Função Logística</h3><figure id="151eab1b-78b9-809d-b389-cb68d820b370" class="image"><a href="image.png"><img style="width:643.984375px" src="image.png"/></a></figure><p id="151eab1b-78b9-801f-84c7-ed3fb2f7ee37" class="">O diagrama de bifurcação é uma ferramenta visual que representa o comportamento dinâmico da função logística <style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>r</mi><mi>x</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)=rx(1−x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span><span>﻿</span></span> à medida que o parâmetro r varia. Ele é construído iterando a função para diferentes valores de r e plotando os estados estacionários das trajetórias.</p><p id="151eab1b-78b9-8003-990b-d2170d583d97" class="">Cada ponto no diagrama corresponde aos valores de x atingidos após várias iterações, descartando as iniciais. Esse processo revela os comportamentos possíveis:</p><ol type="1" id="151eab1b-78b9-80c2-bbe1-d07b41c9d3e9" class="numbered-list" start="1"><li><strong>Convergência para ponto fixo</strong>: Representado por uma linha única para um dado , indicando que todas as trajetórias atingem o mesmo valor.</li></ol><ol type="1" id="151eab1b-78b9-80dc-9ba3-efdb6702a7b9" class="numbered-list" start="2"><li><strong>Ciclos limites</strong>: Quando  aumenta, surgem bifurcações, onde a trajetória alterna entre dois ou mais valores, formando ciclos de períodos específicos.</li></ol><ol type="1" id="151eab1b-78b9-80dc-8127-fb93fecca725" class="numbered-list" start="3"><li><strong>Comportamento caótico</strong>: Em valores altos de , o gráfico mostra uma distribuição aparentemente aleatória de pontos, indicando a sensibilidade às condições iniciais e comportamento caótico.</li></ol><p id="151eab1b-78b9-8037-9c73-e6ce7c3df201" class="">O diagrama permite identificar as transições entre esses regimes, desde a estabilidade até o caos, tornando-se uma ferramenta fundamental na análise da dinâmica da função logística.</p><h3 id="151eab1b-78b9-8024-9eff-df770fd11fb6" class="">Respostas às Alíneas</h3><h3 id="151eab1b-78b9-8047-bccf-c1addbbd909e" class="">a) <strong>Ponto fixo igual a zero</strong></h3><figure id="151eab1b-78b9-802b-bab0-dea6edb5092b" class="image"><a href="708da156-cfe0-4b6d-9ec4-abdeda3e728d.png"><img style="width:548.984375px" src="708da156-cfe0-4b6d-9ec4-abdeda3e728d.png"/></a></figure><p id="151eab1b-78b9-8036-ba83-dda37af53423" class="">Para 0≤r&lt;1, todas as trajetórias convergem para o ponto fixo x=0x = 0. Isso ocorre porque a derivada da função em x=0 é menor que 1 em magnitude, garantindo a estabilidade.</p><h3 id="151eab1b-78b9-80a3-9674-c7ce4bee33f9" class="">b) <strong>Ponto fixo diferente de zero</strong></h3><figure id="151eab1b-78b9-8061-bb64-e7342a22a8a6" class="image"><a href="image%201.png"><img style="width:565px" src="image%201.png"/></a></figure><p id="151eab1b-78b9-8075-aaf6-ea0b01164826" class="">Quando 1&lt;r≤3, a trajetória converge para o ponto fixo <style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">x^* = 1 - \frac{1}{r}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><span>﻿</span></span>. Nesse regime, o ponto fixo é estável, como visto no diagrama, onde uma única linha aparece para cada valor de r.</p><h3 id="151eab1b-78b9-801e-a0c3-d91237e7e405" class="">c) <strong>Ciclo limite com período 2</strong></h3><p id="151eab1b-78b9-80da-9706-d85c6d9729ff" class="">Para 3&lt;r&lt;3.45, ocorre a primeira bifurcação. A trajetória alterna entre dois valores, formando um ciclo limite de período 2, visível no diagrama como dois pontos distintos para cada r.</p><h3 id="151eab1b-78b9-8018-b131-fa4552e60d75" class="">d) <strong>Ciclo limite com período 4</strong></h3><p id="151eab1b-78b9-8005-8030-e079a350e662" class="">Quando 3.45&lt;r&lt;3.54, surge uma segunda bifurcação, levando a um ciclo limite de período 4. O diagrama mostra quatro pontos distintos para cada r.</p><h3 id="151eab1b-78b9-8083-9b47-c4db4b1bdc17" class="">e) <strong>Ciclo limite com período 8</strong></h3><figure id="151eab1b-78b9-80db-8262-e61953933399" class="image"><a href="image%202.png"><img style="width:643.96875px" src="image%202.png"/></a></figure><p id="151eab1b-78b9-806c-a9d6-fa03b087d145" class="">Com 3.54&lt;r&lt;3.57, as bifurcações continuam, e a trajetória passa a alternar entre oito valores, formando um ciclo limite de período 8. No diagrama, oito pontos aparecem.</p><h3 id="151eab1b-78b9-8029-ba96-e82352c17121" class="">f) <strong>Ciclo limite com período 3</strong></h3><figure id="151eab1b-78b9-804a-a7b6-d2432b1cdc24" class="image"><a href="image%203.png"><img style="width:643.96875px" src="image%203.png"/></a></figure><p id="151eab1b-78b9-8068-86cb-d48c30ade3be" class="">Para valores específicos de r, como r≈3.83, surge um ciclo limite de período 3. Isso demonstra o teorema de Sharkovskii, que garante que, se existe um ciclo de período 3, também há ciclos de todos os outros períodos.</p><h3 id="151eab1b-78b9-8066-8a7f-ea36167218df" class="">g) <strong>Ciclo limite com período 5</strong></h3><p id="151eab1b-78b9-80cd-9d85-e79b9aca0ba4" class="">Embora menos frequentes, ciclos ímpares como o de período 5 aparecem em valores de r&gt;3.57, sendo identificáveis numericamente.</p><h3 id="151eab1b-78b9-8076-912a-c34ab66781e2" class="">h) <strong>Ciclo limite com período 6</strong></h3><figure id="151eab1b-78b9-80cb-b417-fd3db44ce8be" class="image"><a href="image%204.png"><img style="width:643.984375px" src="image%204.png"/></a></figure><p id="151eab1b-78b9-80da-9456-e4f3b32b41a0" class="">Ciclos de período 6 são observados para valores específicos der, como entre r≈3.846. Esses ciclos são representados por seis pontos no diagrama.</p><h3 id="151eab1b-78b9-80b9-816f-d1cdde33c975" class="">i) <strong>Atrator aperiódico (caótico)</strong></h3><figure id="151eab1b-78b9-80d5-9830-fdda0a924888" class="image"><a href="image%205.png"><img style="width:643.96875px" src="image%205.png"/></a></figure><p id="151eab1b-78b9-80f9-9db7-c481016d602c" class="">Para r&gt;3.57, a dinâmica torna-se caótica, e o diagrama mostra uma distribuição densa e aparentemente aleatória de pontos. Isso reflete a perda de periodicidade e a sensibilidade extrema às condições iniciais.</p><h2 id="151eab1b-78b9-80e4-b1eb-d2af24679733" class="">2. <strong>Sensibilidade às condições iniciais</strong></h2><ul id="151eab1b-78b9-8043-aaf7-fd22a6d7e547" class="bulleted-list"><li style="list-style-type:disc">Para valores de r associados a pontos fixos ou ciclos limites, pequenas alterações em <style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span> não afetam significativamente o comportamento a longo prazo. As trajetórias convergem para o mesmo ponto fixo ou ciclo limite.</li></ul><ul id="151eab1b-78b9-807c-b716-d8d1c53f3853" class="bulleted-list"><li style="list-style-type:disc">No caso do <strong>comportamento caótico</strong>, a trajetória é altamente sensível às condições iniciais. Pequenas mudanças em <style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span> levam a trajetórias divergentes (efeito borboleta).</li></ul><h3 id="151eab1b-78b9-8023-91fa-f155090ee4b1" class="">Com x0 = 0.8, x0_2 = 0.1 e r=0.5</h3><figure id="151eab1b-78b9-8040-a6d6-d8ab1a982a73" class="image"><a href="image%206.png"><img style="width:556px" src="image%206.png"/></a></figure><p id="151eab1b-78b9-80e9-a66c-ca116e102b0d" class="">Enquanto que para o efeito borboleta:</p><h3 id="151eab1b-78b9-80eb-9192-fd842b63ce53" class="">Com x0 = 0.8,  x0_2 = 0.1 e r=0.5</h3><figure id="151eab1b-78b9-8083-b0e5-d57c4d5bd89a" class="image"><a href="image%207.png"><img style="width:547px" src="image%207.png"/></a></figure><h2 id="151eab1b-78b9-80ad-86b3-c1c77f996205" class="">3. <strong>Efeito Borboleta</strong></h2><h3 id="151eab1b-78b9-802c-ad16-cf93aa1069a6" class="">O Efeito Borboleta</h3><p id="151eab1b-78b9-8078-a84f-c373aaaf724d" class="">O efeito borboleta descreve como pequenas diferenças nas condições iniciais de um sistema podem levar a resultados completamente diferentes a longo prazo. Na função logística, para r&gt;3.57 (regime caótico), trajetórias que começam com valores iniciais ligeiramente diferentes divergem exponencialmente, tornando impossível prever o comportamento futuro com precisão. Apesar de ser um sistema determinístico, essa sensibilidade às condições iniciais reflete a imprevisibilidade característica do caos.</p><figure id="151eab1b-78b9-8091-8a71-e579c46db5b6" class="image"><a href="image%208.png"><img style="width:567px" src="image%208.png"/></a></figure><h1 id="152eab1b-78b9-80fb-bfe1-fbb69a425f3e" class="">B. Jogo do Caos</h1><h3 id="e8923198-3c78-47eb-91f3-1ca2c54ff3f0" class="">Introdução</h3><p id="ffadc517-f24b-430f-b2fb-eacc19f232e9" class="">O objetivo deste trabalho foi explorar os conceitos do jogo do caos criando varios formatos com regras diferentes.</p><p id="deb781f8-fdf4-4a14-aa78-2cc3939bcd4f" class="">Foram criadas então 5 apps, o jogo do caos mais simples, o jogo do caos interativo, o jogo do caos Vicsek e dois jogos do caos com regras restritas que formam uma estrela e um floco.</p><h1 id="b8d338d3-3553-43c8-b591-1d5c544a2510" class="">B.1 - Jogo Caos Simples</h1><h3 id="c0358c84-1653-4a1d-95f5-4ce7f578caaf" class="">Implementação:</h3><p id="dfa407e2-4339-4e2b-8060-f70ee0b163af" class="">São criados 3 pontos na tela, A B C, os pontos principais do triangulo, de seguida é inicializado um ponto aleatorio que a cada vez é movido 250 vezes deixando um ponto em cada local, estes movimentos são realizados de forma aleatória em direção a um dos 3 pontos principais movimentando-se metade da distância entre ele e o ponto randomizado.</p><p id="d84f1eaa-1cbf-461d-b2c8-9d2377d3450c" class="">A nova localização do ponto assume uma cor diferente para cada ponto principal ou seja sempre que o ponto se mover para A terá a mesma cor.</p><h3 id="090fd59e-eefc-4774-a42f-22f9a43b572e" class="">Resultado:</h3><figure id="79da5e90-d0e5-44ed-bfbc-de2b83ab4907" class="image"><a href="image%209.png"><img style="width:480px" src="image%209.png"/></a></figure><h1 id="9023178f-8653-4fc5-84dd-ee34acb5f167" class="">B.2 - Jogo Caos Interativo</h1><h3 id="f865152e-48d7-4290-b45d-9e2ce2af5167" class="">Implementação:</h3><p id="bfbf6009-82a8-4af2-8c7a-6bfbda5f2a2f" class="">Desta vez, não são criados 3 pontos principais, este mecanismo é dado ao ulizador que agora pode criar os pontos clicando com o botao esquerdo do rato na tela, clicando com o botão direito para terminar de colocar pontos.</p><p id="54720e0e-f046-470f-850e-76a59f0b9fd1" class="">Caso o número de pontos seja inferior a 3 e o botão direito seja acionado, um alerta é emitido ao utilizador.</p><h3 id="8bd43bfd-9b42-4bf9-965f-cc473eeb0f3b" class="">Mouse pressed:</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="fda58d1f-9a58-4bfd-b8e8-7008253635b2" class="code"><code class="language-Java" style="white-space:pre-wrap;word-break:break-all"> public void mousePressed(PApplet p) {
+        if (p.mouseButton == PConstants.LEFT &amp;&amp; !finalizarCriacao) { // Verifica se foi o botão esquerdo
+            PVector novo = new PVector((float) p.mouseX, p.mouseY);
+            cores.add(p.color(p.random(255), p.random(255), p.random(255)));
+            points.add(novo);
+        } else if (p.mouseButton == PConstants.RIGHT &amp;&amp; !finalizarCriacao &amp;&amp; points.size()&gt;=3) {  // Verifica se foi o botão direito
+            finalizarCriacao = true;
+        } else if (p.mouseButton == PConstants.RIGHT &amp;&amp; points.size()&lt;3 &amp;&amp; !finalizarCriacao) {
+            // Exibe uma mensagem de alerta se o número de pontos for menor que 3
+            p.pushStyle();
+            p.fill(255, 0, 0);
+            p.textSize(24);
+            p.textAlign(PConstants.CENTER, PConstants.CENTER);
+            p.text(&quot;Por favor, crie pelo menos 3 pontos!&quot;, (float) p.width / 2, (float) p.height / 2);
+            p.popStyle();
+            tempoAlerta = p.frameCount;
+        }
+    }</code></pre><h3 id="d7598ec5-eb3c-488a-afb3-c5d81e9a0517" class="">Resultado:</h3><div id="e10b858b-2859-42c8-b2ba-e429e010dfda" class="column-list"><div id="c643be63-b3d8-4f23-8bfa-6ffbd329a414" style="width:50%" class="column"><figure id="896bb90b-11f6-4648-a6e3-3d9d5fbe1766" class="image"><a href="image%2010.png"><img style="width:707.984375px" src="image%2010.png"/></a></figure></div><div id="e3b03fab-41d0-4a9c-b4d8-ed1364a5b8f2" style="width:50%" class="column"><figure id="f653aff5-a6ed-47bb-9ef0-f8c33065cd6b" class="image"><a href="image%2011.png"><img style="width:330.984375px" src="image%2011.png"/></a></figure></div></div><h1 id="a185656e-6a15-455a-96e6-67f2fac58eee" class="">B.3 - Jogo Caos Vicsek</h1><h3 id="8edf3026-0cfb-40fb-b2fa-3f9e3e0585a3" class="">Implementação:</h3><p id="9047971e-71d7-45ad-9c95-7175ab5fa557" class="">Este jogo é bastante semelhante ao classico, no entanto, neste são 4 pontos principais, um quadrado do tamanho da janela, para alem disto, um ponto no centro tambem pode ser considerado como o quinto para onde o ponto se pode movimentar, por fim a distancia que o ponto se move deixa de ser 1/2 da distância e passa a ser 2/3.</p><h3 id="df6163d7-37c0-4c20-bc51-f32924ddae87" class="">Resultado:</h3><figure id="ff05b18c-cc3d-4fcc-b750-0729b0854110" class="image"><a href="image%2012.png"><img style="width:480px" src="image%2012.png"/></a></figure><h1 id="30b977b0-a6c0-45fc-b470-5ce9f7982364" class="">B.4 - Jogo Restrito - Floco</h1><h3 id="ce3c6787-ce9c-4acd-8aad-23d8cdd940e9" class="">Implementação:</h3><p id="f9a4369a-7cca-4127-9158-c2ecf5b7d426" class="">Este jogo possui regras diferentes, ou seja: </p><p id="c484d5c3-b4ef-4882-bd10-81f4bd1636af" class=""> O ponto contina a mover-se para um ponto aleatório (cantos da janela) metade da distância entre eles, no entanto, o vértice aleatório não pode ser vizinho do ultimo caso este seja igual ao antepenultimo.</p><p id="1f5bdae8-faaa-4fa6-9045-801559b7a0d4" class="">Isto é imaginemos que o primeiro vertice aleatorio escolhido é o A, e o segundo tambem é o A, o terceiro nunca poderá ser vizinho de A ou seja so poderá ser C ou A.</p><h3 id="e42f3a1c-a181-4373-8db9-efebbea9a16e" class="">Regra em método:</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="6ab7a191-26b2-4ce7-8d35-9d0ec73c9121" class="code"><code class="language-Java" style="white-space:pre-wrap;word-break:break-all">private int getNextDirection() {
+        int newDirection = ultimovertice;
+        if (ultimovertice == 5) { // 5=sem escolha
+            // Se ainda não houve escolha, escolhe aleatoriamente
+            newDirection = (int) Math.floor(p.random(points.size()));
+            ultimovertice = newDirection;
+        } else if (penultimovertice == 5) {
+            // Se há um vértice anterior, mas não um penúltimo
+            newDirection = (int) Math.floor(p.random(points.size()));
+            penultimovertice = ultimovertice;
+            ultimovertice = newDirection;
+        } else if (ultimovertice == penultimovertice) {
+            // Se ultimos 2 iguais escolhe aleatoriamente, mas não pode ser vizinho do ultimo
+            int tentativa = (int) Math.floor(p.random(points.size()));
+            while (isNeighbor(tentativa, ultimovertice)) {
+                tentativa = (int) Math.floor(p.random(points.size()));
+            }
+            newDirection = tentativa;
+            penultimovertice = ultimovertice;
+            ultimovertice = newDirection;
+        } else {
+            //ultimos 2 não iguais
+            newDirection = (int) Math.floor(p.random(points.size()));
+            penultimovertice = ultimovertice;
+            ultimovertice = newDirection;
+        }
+
+        return newDirection;
+    }</code></pre><h3 id="fec1e898-ac58-408d-953d-e1f91ecdafd4" class="">Método de verificação de vizinhos:</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="e58c4cfd-7cc8-40b0-bf56-69588932d8ca" class="code"><code class="language-Java" style="white-space:pre-wrap;word-break:break-all">private boolean isNeighbor(int v1, int v2) {
+        return (v1 == 0 &amp;&amp; v2 == 1) || (v1 == 1 &amp;&amp; v2 == 0) ||
+                (v1 == 1 &amp;&amp; v2 == 2) || (v1 == 2 &amp;&amp; v2 == 1) ||
+                (v1 == 2 &amp;&amp; v2 == 3) || (v1 == 3 &amp;&amp; v2 == 2) ||
+                (v1 == 3 &amp;&amp; v2 == 0) || (v1 == 0 &amp;&amp; v2 == 3);
+    }</code></pre><h3 id="c50e85d8-f120-47ba-9087-753eda8af5dd" class="">Resultado:</h3><figure id="771af4b5-302b-43b3-8f26-5fde12d3b206" class="image"><a href="image%2013.png"><img style="width:480px" src="image%2013.png"/></a></figure><h1 id="11487013-ae78-4226-88e8-0baee0c9dae1" class="">B.5 - Jogo Restrito - Estrela</h1><h3 id="0435d381-cf5b-4911-8f4e-59f57171411c" class="">Implementação:</h3><p id="afd599bc-1197-4e4b-ae05-173ed36f22bc" class="">Por ultimo, o jogo restrito estrela, possui as mesmas regras que o floco no entanto, não se encontra de um quadrado mas sim de um pentagono.</p><h3 id="afd221f5-3edd-4915-8d8f-d312a0c06a25" class="">Resultado:</h3><figure id="fd566e8d-55bc-437e-b1a4-40d9d60c0eca" class="image"><a href="image%2014.png"><img style="width:480px" src="image%2014.png"/></a></figure><h1 id="c6e076d3-eb1c-4d13-b605-6cff31413b97" class="">C. Gramáticas de Lindenmayer</h1><h2 id="152eab1b-78b9-802e-b57c-ce1c27d66107" class="">Relatório do Trabalho: Gramáticas de Lindenmayer (L-Systems)</h2><h3 id="152eab1b-78b9-80b7-83e5-f8781481ec5b" class="">Introdução</h3><p id="152eab1b-78b9-80ad-bf63-e7663859de28" class="">O objetivo deste trabalho foi explorar os conceitos de sistemas de Lindenmayer (L-Systems) para criar objetos fractais utilizando técnicas de geração e renderização de estruturas recursivas. Os L-Systems são gramáticas formais que descrevem o crescimento de estruturas complexas a partir de regras simples, amplamente utilizados para modelar formas naturais como árvores e plantas.</p><p id="152eab1b-78b9-80b0-9bcf-f447385bff40" class="">Neste trabalho, foram criados quatro objetos fractais, cada um baseado em diferentes conjuntos de regras, e implementados no Processing através de uma classe personalizada de &quot;Turtle Graphics&quot;.</p><hr id="152eab1b-78b9-80e9-9e58-dbcf6df8461b"/><h3 id="152eab1b-78b9-80d9-beda-ced59a3110f1" class="">Metodologia</h3><h3 id="152eab1b-78b9-8014-9107-dc1762598766" class="">Estrutura do Projeto</h3><p id="152eab1b-78b9-80f0-a943-c2a913c0a607" class="">O projeto é composto pelas seguintes classes principais:</p><ul id="152eab1b-78b9-80d7-b48d-cd6eb3eb9be6" class="bulleted-list"><li style="list-style-type:disc"><strong>Rule: </strong>Define as regras do sistema.</li></ul><ul id="152eab1b-78b9-80c2-9a25-c8524f6b751b" class="bulleted-list"><li style="list-style-type:disc"><strong>LSystem</strong>: Gera as sequências de caracteres com base nas regras fornecidas.</li></ul><ul id="152eab1b-78b9-8090-95cd-e3542ae7e952" class="bulleted-list"><li style="list-style-type:disc"><strong>Turtle</strong>: Interpreta as sequências geradas e desenha os fractais.</li></ul><ul id="152eab1b-78b9-802a-906e-dfffff94f880" class="bulleted-list"><li style="list-style-type:disc"><strong>ForestApp</strong>: Controla a aplicação principal, incluindo a configuração inicial e a lógica de interação.</li></ul><h3 id="152eab1b-78b9-8070-be90-c76c4e00fe5e" class="">Implementação de L-Systems</h3><p id="152eab1b-78b9-80b1-be30-c1331e352109" class="">Cada L-System é inicializado com um <strong>axioma</strong> (string inicial) e um conjunto de <strong>regras de substituição</strong>, representadas pela classe <code>Rule</code>. A classe <code>LSystem</code> aplica as regras para gerar a sequência da próxima geração.</p><p id="152eab1b-78b9-8040-bfa9-f514062f4689" class="">Exemplo de código:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="152eab1b-78b9-8040-aabf-e89085c89124" class="code"><code class="language-Java" style="white-space:pre-wrap;word-break:break-all">rules1 = new Rule[2];
+rules1[0] = new Rule(&#x27;F&#x27;, &quot;G[+F]-F&quot;);
+rules1[1] = new Rule(&#x27;G&#x27;, &quot;GG&quot;);
+
+lsys1 = new LSystem(&quot;F&quot;, rules1);
+</code></pre><h3 id="152eab1b-78b9-80ed-b091-e5ff8d08007d" class="">Interpretação pela Turtle</h3><p id="152eab1b-78b9-8053-854a-fa782366e15f" class="">A classe <code>Turtle</code> traduz os caracteres da sequência para comandos gráficos:</p><ul id="152eab1b-78b9-8005-99a7-fe331e1752a0" class="bulleted-list"><li style="list-style-type:disc"><code>F</code>, <code>G</code>: Desenhar uma linha.</li></ul><ul id="152eab1b-78b9-800f-8ed5-c8588fafe98d" class="bulleted-list"><li style="list-style-type:disc"><code>+</code> , <code>-</code> : Rotação no sentido horário/anti-horário.</li></ul><ul id="152eab1b-78b9-8063-a687-ca3f96cd2c36" class="bulleted-list"><li style="list-style-type:disc"><code>[</code>, <code>]</code>: Salvar/restaurar a posição atual.</li></ul><p id="152eab1b-78b9-80ac-a515-d8fab6a5d896" class="">Exemplo de interpretação:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="152eab1b-78b9-8046-acbf-ca70e17de752" class="code"><code class="language-Java" style="white-space:pre-wrap;word-break:break-all">if (c == &#x27;F&#x27; || c == &#x27;G&#x27;){
+    p.line(0, 0, lenPix[0], 0);
+    p.translate(lenPix[0], 0);
+} else if (c == &#x27;+&#x27;) {
+    p.rotate(angle);
+}
+</code></pre><h3 id="152eab1b-78b9-8027-830e-db8b3ca81b88" class="">Configuração da Aplicação</h3><p id="152eab1b-78b9-8077-81ae-e7c272d2ca1a" class="">A classe <code>ForestApp</code> inicializa quatro sistemas L-System com parâmetros distintos:</p><ul id="152eab1b-78b9-803d-b08c-c574f725a0c0" class="bulleted-list"><li style="list-style-type:disc">Diferentes axiomas e conjuntos de regras.</li></ul><ul id="152eab1b-78b9-809a-add4-d7582c2ab877" class="bulleted-list"><li style="list-style-type:disc">Posições iniciais e ângulos de rotação específicos.</li></ul><h3 id="152eab1b-78b9-80c5-8e92-fb518507a524" class="">A Classe <code>ForestApp</code></h3><p id="152eab1b-78b9-8020-93a8-e1ef21957476" class="">A classe <code>ForestApp</code> é o núcleo da aplicação. Ela coordena os diferentes sistemas L-System, as tartarugas associadas e a interação do utilizador com o programa.</p><p id="152eab1b-78b9-80d0-b8bc-ef6c8fe80a01" class=""><strong>Principais responsabilidades:</strong></p><ol type="1" id="152eab1b-78b9-807c-ab44-d319b797ef29" class="numbered-list" start="1"><li><strong>Configuração inicial (</strong><code><strong>setup</strong></code><strong>):</strong><ul id="152eab1b-78b9-8020-a9a9-d817abc6338b" class="bulleted-list"><li style="list-style-type:disc">Define as regras (<code>Rule[]</code>) e axiomas para os L-Systems.</li></ul><ul id="152eab1b-78b9-801b-9292-ecae8fcfe3af" class="bulleted-list"><li style="list-style-type:disc">Inicializa as tartarugas (<code>Turtle</code>) com comprimentos de linha, ângulos de rotação e limites de iterações.</li></ul><ul id="152eab1b-78b9-80cb-b1e5-e56f323e18d2" class="bulleted-list"><li style="list-style-type:disc">Determina posições iniciais para cada fractal.</li></ul></li></ol><ol type="1" id="152eab1b-78b9-80cc-9fda-c432806a73a0" class="numbered-list" start="2"><li><strong>Renderização contínua (</strong><code><strong>draw</strong></code><strong>):</strong><ul id="152eab1b-78b9-805c-bd66-d005a7aa0278" class="bulleted-list"><li style="list-style-type:disc">Desenha os fractais com base no estado atual de cada L-System e tartaruga.</li></ul><ul id="152eab1b-78b9-8054-ad07-f76aab04687d" class="bulleted-list"><li style="list-style-type:disc">Utiliza <code>whenDrawn()</code> para manter o código limpo e modular.</li></ul></li></ol><ol type="1" id="152eab1b-78b9-80a6-83af-c41a631e0c58" class="numbered-list" start="3"><li><strong>Interação do utilizador (</strong><code><strong>mousePressed</strong></code><strong> e </strong><code><strong>keyPressed</strong></code><strong>):</strong><ul id="152eab1b-78b9-809e-b84a-c59393b8c908" class="bulleted-list"><li style="list-style-type:disc">Avança para a próxima geração dos fractais.</li></ul><ul id="152eab1b-78b9-80d4-b582-d9736fd79b81" class="bulleted-list"><li style="list-style-type:disc">Diminui o comprimento das linhas para cada nova iteração.</li></ul><ul id="152eab1b-78b9-8012-a5d7-fc2729badfea" class="bulleted-list"><li style="list-style-type:disc">Atualiza os fractais em tempo real com base nas ações do utilizador.</li></ul></li></ol><p id="152eab1b-78b9-8020-92c6-faf56d0e35c1" class=""><strong>Design modular:</strong><br/>A <br/><code>ForestApp</code> organiza os quatro sistemas L-System e as tartarugas associadas de forma independente, permitindo que cada fractal seja desenhado e manipulado separadamente. O uso de métodos como <code>whenDrawn</code> e <code>whenPressed</code> promove clareza e reutilização.</p><h3 id="152eab1b-78b9-803c-bdc9-f00366380db0" class="">Métodos Adicionados na Classe <code>ForestApp</code></h3><h3 id="152eab1b-78b9-80a1-bfdf-eb063308ce36" class="">Método <code>whenDrawn</code></h3><p id="152eab1b-78b9-8016-8bdb-cae40ff42800" class="">Este método encapsula a lógica de renderização de um fractal, facilitando a organização do código e tornando-o mais modular. Ele utiliza a posição inicial da tartaruga (turtle) e o sistema L-System correspondente para desenhar o fractal no ecrã.</p><p id="152eab1b-78b9-80b2-bd96-efd09730f866" class=""><strong>Explicação do funcionamento:</strong></p><ol type="1" id="152eab1b-78b9-8076-ba61-caac901acd71" class="numbered-list" start="1"><li><strong>Contexto gráfico com </strong><code><strong>pushMatrix</strong></code><strong> e </strong><code><strong>popMatrix</strong></code><strong>:</strong><p id="8cb0bee1-d4e2-4513-b66a-970423225362" class="">O método utiliza <code>pushMatrix</code> e <code>popMatrix</code> para salvar e restaurar o contexto gráfico. Isto assegura que as transformações feitas pela tartaruga (como rotações ou translações) não afetam outras partes do desenho.</p></li></ol><ol type="1" id="152eab1b-78b9-8048-9dc0-d931af1da262" class="numbered-list" start="2"><li><strong>Posicionamento inicial da tartaruga:</strong><p id="569689db-2ad2-472b-86bd-6b38b047635a" class="">O método <code>turtle.setPos()</code> define a posição inicial da tartaruga, traduzindo as coordenadas do sistema de unidades para os píxeis da janela de renderização. A tartaruga também é orientada para um ângulo inicial de <code>π/2</code> radianos (90º), que é comum em fractais que se expandem verticalmente, como árvores.</p></li></ol><ol type="1" id="152eab1b-78b9-80f1-be1b-ece984eda774" class="numbered-list" start="3"><li><strong>Renderização do fractal:</strong><p id="acfda39a-15a1-44c6-beff-8c73e35c40da" class="">O método <code>turtle.render()</code> processa a sequência gerada pelo L-System e traduz cada caractere para ações gráficas (desenhar linhas, girar, guardar/recuperar estado).</p></li></ol><p id="152eab1b-78b9-800e-8974-dcff7c47cf80" class=""><strong>Vantagens:</strong></p><p id="152eab1b-78b9-8058-a53a-dca39ac18a3d" class="">Este método simplifica a lógica de renderização na função <code>draw()</code> principal, promovendo clareza e reutilização de código.</p><h3 id="152eab1b-78b9-80a9-b117-c8cee25ac7d7" class="">Método <code>whenPressed</code></h3><p id="152eab1b-78b9-80fb-b8aa-ed437cf0326f" class="">Este método é chamado quando o utilizador interage com o programa através de um clique ou tecla, permitindo avançar para a próxima geração do L-System e ajustar as propriedades visuais do fractal.</p><p id="152eab1b-78b9-806d-bffe-efbe208d1320" class=""><strong>Explicação do funcionamento:</strong></p><ol type="1" id="152eab1b-78b9-802f-8da0-c5dc49cb773b" class="numbered-list" start="1"><li><strong>Gerar próxima geração:</strong><p id="61f4d4d6-0faf-431d-b901-40184db1439c" class="">O método <code>lsys.nextGeneration()</code> aplica as regras do L-System para produzir uma nova sequência baseada na geração anterior. Cada nova geração aumenta a complexidade do fractal.</p></li></ol><ol type="1" id="152eab1b-78b9-8073-ba01-c4925bab8f86" class="numbered-list" start="2"><li><strong>Reduzir o comprimento das linhas:</strong><p id="434fb978-49d4-4801-8763-62319d14ab5a" class="">A função <code>turtle.scaling(0.5f)</code> reduz o tamanho das linhas desenhadas pela tartaruga em 50%. Isto simula a natureza recursiva dos fractais, onde as partes subsequentes frequentemente têm escalas menores.</p></li></ol><ol type="1" id="152eab1b-78b9-80af-bffd-de1ae493a1c5" class="numbered-list" start="3"><li><strong>Contagem de iterações:</strong><p id="a4149919-906a-418c-b0db-681d2446dcda" class="">A função <code>turtle.addIteration()</code> mantém um registo do número de gerações desenhadas. Este valor é usado para limitar o número de gerações possíveis para um fractal de modo a não sobrecarregar o programa. </p></li></ol><p id="152eab1b-78b9-808e-b08f-e4632f472bab" class=""><strong>Vantagens:</strong></p><p id="152eab1b-78b9-807d-b80f-c84be4b917c5" class="">Este método modulariza as ações relacionadas à interação, permitindo alterar facilmente como o programa responde a cliques ou teclas pressionadas.</p><hr id="152eab1b-78b9-8065-a316-f989e3f1d901"/><h3 id="152eab1b-78b9-809a-b066-cbd5df52814d" class="">Resultados</h3><p id="152eab1b-78b9-805e-a815-df4316b263c9" class="">Quatro fractais foram renderizados:</p><ol type="1" id="152eab1b-78b9-80e6-b3a2-f12372285037" class="numbered-list" start="1"><li><strong>Fractal 1</strong>: Baseado nas regras <code>F → G[+F]-F</code> e <code>G → GG</code>. Cria padrões ramificados simples.</li></ol><ol type="1" id="152eab1b-78b9-8050-a18c-e5ebcdf12027" class="numbered-list" start="2"><li><strong>Fractal 2</strong>: Define a regra <code>F → FF+[+F-F-F]-[-F+F+F]</code>. Resulta em estruturas mais complexas, simulando folhas.</li></ol><ol type="1" id="152eab1b-78b9-804e-80f7-ed92b85c7221" class="numbered-list" start="3"><li><strong>Fractal 3</strong>: Usa o axioma <code>X</code> e regras <code>X → F[+X][-X]FX</code> e <code>F → FF</code>. Gera formas semelhantes a arbustos.</li></ol><ol type="1" id="152eab1b-78b9-80d7-af7f-ee1eb4474dfe" class="numbered-list" start="4"><li><strong>Fractal 4</strong>: Também começa com o axioma <code>X</code>, mas com regras <code>X → F-[[X]+X]+F[+FX]-X</code> e <code>F → FF</code>. Forma padrões complexos, parecidos com árvores densas.</li></ol><figure id="152eab1b-78b9-8028-bdef-c52b7e729ef4" class="image"><a href="image%2015.png"><img style="width:707.9896240234375px" src="image%2015.png"/></a><figcaption>Imagem das renderizações</figcaption></figure><h3 id="152eab1b-78b9-8080-b4ed-f5454287f9b4" class="">Conclusão</h3><p id="152eab1b-78b9-8043-8bbd-fbdf69425712" class="">A utilização de L-Systems demonstrou ser eficaz na criação de estruturas fractais com aparência natural. A combinação de regras simples e interpretação gráfica possibilitou a geração de diferentes tipos de padrões, cada um com características únicas.</p><h1 id="4f7c368d-5435-4f06-b520-8928b6426159" class="">D. Conjuntos de Julia e Mandelbrot</h1><h3 id="c595ffdf-a38d-4e5e-b775-c87a9709c454" class="">Introdução:</h3><p id="599911c7-0f50-4f74-8f06-f151a54495e2" class="">O código gera uma visualização do conjunto de Mandelbrot, um fractal famoso, aplicando as seguintes etapas:</p><ol type="1" id="41a0f7f9-d958-4d48-b1ec-a3cbd6183910" class="numbered-list" start="1"><li>Para cada pixel da tela, calcula as coordenadas correspondentes no plano complexo (com base em subplot).</li></ol><ol type="1" id="10c79e58-6efb-42a8-850c-86e8f4f10ef9" class="numbered-list" start="2"><li>Usa um método iterativo para verificar se o ponto converge ou diverge quando submetido à função zn+1=zn2+c.</li></ol><ol type="1" id="7ee2e2e1-fd41-4a54-929c-5c64d3a047ec" class="numbered-list" start="3"><li>Determina a cor do pixel baseado no número de iterações antes da divergência, ou o marca como pertencente ao conjunto se não divergir (número máximo de iterações atingido).</li></ol><ol type="1" id="eafe9c41-6375-43e0-aae2-bc953029884c" class="numbered-list" start="4"><li>Renderiza o fractal na tela utilizando um gradiente interpolado de cores.</li></ol><h3 id="35a87012-25a5-47ef-bf6b-7289b42ef195" class="">Escolha das cores:</h3><p id="372de281-29be-4b67-bde8-2ed5a199d4e9" class="">Foi escolhida a palete de cores do arco-íris.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="134fe222-5277-4392-8c30-7905beb16ca1" class="code"><code class="language-Java" style="white-space:pre-wrap;word-break:break-all">p.color(255, 0, 0), //vermelho
+p.color(255, 127, 0), //laranja
+p.color( 255, 255, 0), //amarelo
+p.color(0, 255, 0), //verde
+p.color(0, 0, 255), //azul
+p.color(46, 43, 95), //anil
+p.color(139, 0, 255) //violeta</code></pre><h3 id="102f392e-840d-4a90-a7a7-f9388fd6b227" class="">Resultados:</h3><div id="d530aa2b-17e5-4898-8eff-f3a238b217b1" class="column-list"><div id="cd9504ce-7aa3-4bc6-81bf-8f4bbb3a6be3" style="width:33.33333333333333%" class="column"><figure id="3d4fab8b-7692-4c85-9ef9-84f90fe58fe4" class="image"><a href="image%2016.png"><img style="width:240px" src="image%2016.png"/></a></figure></div><div id="bafbfaee-d620-452e-ab65-96eff61d81ef" style="width:33.333333333333336%" class="column"><figure id="8a8f3666-1a34-4cad-81c6-f2102b698edf" class="image"><a href="image%2017.png"><img style="width:336px" src="image%2017.png"/></a></figure></div><div id="32c8ae61-42c0-4ca5-aa21-d5b11de9e029" style="width:33.333333333333336%" class="column"><figure id="020f047f-ff1d-45e5-b41c-0bfde75516bc" class="image"><a href="image%2018.png"><img style="width:441.3125px" src="image%2018.png"/></a></figure></div></div><h1 id="158eab1b-78b9-80e4-a8b3-ed88e551ff22" class="">E. Ferramentas para criar fractais</h1><p id="158eab1b-78b9-80e5-9ff5-c3f79127a455" class="">Com o programa <strong>Fractal Grower</strong>, explorámos e criámos gramáticas de Lindenmayer (L-Systems), experimentando com diferentes configurações, como ângulos de rotação, fatores de crescimento, espessura, axiomas e regras. Esta exploração permitiu-nos compreender como pequenas alterações nas regras e parâmetros podem influenciar significativamente a forma, a complexidade e os padrões gerados, resultando em estruturas fractais que simulam formas naturais de grande precisão.</p><h3 id="158eab1b-78b9-80d9-99a8-edd3252a29a1" class="">Exemplos:</h3><div id="158eab1b-78b9-80f5-bde6-d18c3e8dead3" class="column-list"><div id="158eab1b-78b9-808c-a878-c5ca9e148063" style="width:50%" class="column"><figure id="158eab1b-78b9-80c9-8ff6-e9fec66fc21a" class="image"><a href="image%2019.png"><img style="width:2236px" src="image%2019.png"/></a></figure></div><div id="158eab1b-78b9-806a-aeee-fe3b36fa2898" style="width:50%" class="column"><figure id="158eab1b-78b9-8023-98e0-fe158b668a71" class="image"><a href="image%2020.png"><img style="width:2237px" src="image%2020.png"/></a></figure></div></div><h1 id="159eab1b-78b9-80f2-bebd-c8abb1e4e962" class="">Conclusão</h1><p id="159eab1b-78b9-800a-8590-ea935d759b08" class="">Em suma, este trabalho conecta os conceitos de dinâmica não-linear, geometria fractal e gramáticas formais, ilustrando a capacidade de modelos matemáticos e computacionais para descrever e gerar sistemas complexos. A abordagem demonstra não apenas a beleza da matemática, mas também sua utilidade prática na solução de problemas e criação de padrões inovadores.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
